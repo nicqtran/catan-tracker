@@ -1,0 +1,10 @@
+{
+  "name": "catan-tracker",
+  "private": true,
+  "scripts": {
+    "test": "node tests/check.cjs && node tests/touch.cjs && node tests/production.cjs && node tests/resources.cjs && node tests/sessions.cjs && node tests/scores.cjs && node tests/players.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}
