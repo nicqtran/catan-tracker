@@ -12,11 +12,12 @@ Open [index.html](index.html) on GitHub, click **Download raw file**, then open 
 2. **Add buildings.** Pick a settlement or city, then enter up to three adjacent numbers and their resources. When a settlement becomes a city, open that building and select **City 2×** before the next roll.
 3. **Log the dice total.** Tap a number or use the keyboard. The bars show your rolls and the gold shading shows the expected distribution. Tap a bar for details, or switch to the curve view.
 4. **Move the robber.** Select the number and resource, then check which buildings touch that tile. Choose **Desert** to leave production unblocked.
-5. **Keep score.** Open **Scorecard** to assign awards, enter points and choose a winner. **Save & play** puts the standings on the dashboard. **Finish game** saves the result in **Sessions**.
+5. **Keep score.** Live victory points appear below the roll totals as soon as you add players. On a player’s card, use **+** and **−** for extra VP. Tap **Road** or **Army** to award 2 VP, tap another player’s matching button to transfer the award, or tap the holder’s button again to clear it.
+6. **Finish the game.** Tap the gold **Scorecard** button or any VP total. Choose the winner, then tap **Finish game** to save the result in **Sessions**. Use **Save & play** to keep playing.
 
 ## Scorecard
 
-Settlements count for 1 VP and cities for 2 VP. Use **Extra VP** for victory point cards or other points. If you only tracked rolls, you can enter each player's full score here, leaving out any awards you assign separately.
+Settlements count for 1 VP and cities for 2 VP. The dashboard updates automatically when you upgrade. **Extra VP** covers victory point cards or other points. The **−** button can only remove extra VP. If you only tracked rolls, you can enter each player's full score here, leaving out any awards you assign separately.
 
 - Tap a player under **Longest Road** or **Largest Army** to give them 2 VP. Tap someone else to transfer the points, or **Unclaimed** to take them off the board.
 - **Edit counts** lets you correct building counts or record road lengths and knights played. Changing a road or knight count recalculates that award. If the lead is tied, choose the holder or leave the award unclaimed.
@@ -58,4 +59,4 @@ npx playwright install chromium
 npm test
 ```
 
-The tests open the local HTML file in isolated Chromium sessions and cover keyboard and touch input, dice odds, player setup, production history, scoring and backup recovery.
+The tests open the local HTML file in isolated Chromium sessions and cover keyboard and touch input, dice odds, player setup, production history, live dashboard scores, award transfers and backup recovery.

@@ -370,8 +370,11 @@ nav .actions{gap:22px}
  nav .brand span span{display:block}
  nav .brand svg{width:33px}
  nav .actions{gap:11px}
- #saveState{background:#0b231c8a;border:none;border-radius:6px;padding:4px 7px;color:#ecfff7}
- #saveState.warning{background:#461e10}
+ #gameTag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+ #gameTag .tag{max-width:100%;justify-self:start}
+ #saveState{justify-self:start;border:none;padding:0;color:#d5e8dc}
+ #gameTag #finish{grid-area:1/2/3/3;margin:0}
+ .statLine{margin-top:12px}
 }
 @media(max-width:369px){
  nav .brand{font-size:15.5px}
@@ -528,9 +531,11 @@ nav{height:62px}.hero{min-height:132px;padding-block:16px}#scene{width:86%}.stat
 #plot{min-height:138px;margin-block:20px 6px}#chartFoot{padding-top:10px}#players{padding-block:10px}
 }
 /* Scoring and finished sessions */
-#finish{margin:-7px 0 -7px auto;background:#0e241fec;color:var(--gold);border:1px solid #eec37573;min-height:35px;border-radius:10px;padding:0 12px;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0}
-#finish .icon{width:17px;height:17px}
-#finish:hover{background:#254139}
+#newGame{background:transparent;border:1px solid #4c625b;color:var(--ink)}
+#newGame:hover{background:#233a34;border-color:#759188}
+#finish{margin:-11px 0 -11px auto;background:var(--gold);color:#252014;border:2px solid #182a21;box-shadow:0 2px 0 #16271e,0 3px 12px #0d1b1759;min-height:44px;border-radius:12px;padding:0 17px;font-size:15px;font-weight:700;white-space:nowrap;flex-shrink:0}
+#finish .icon{width:19px;height:19px;stroke-width:2}
+#finish:hover{background:#ffda8e}
 .playerLabel,.award b,.winnerChoice b,.resultTitle,.standings>div,.gameOption .result{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-width:0}
 .playerLabel{color:var(--ink);font-weight:600}
 .playerLabel .dot{height:10px;width:10px}
@@ -591,12 +596,70 @@ dialog:has(#reviewActions){width:min(94%,490px);max-height:94dvh}
 .winnerChoice [aria-pressed=true]:not([data-pick="0"]){background:#4b3b21;border-color:var(--gold)}
 .winnerChoice [aria-pressed=true] .playerLabel{color:#ffe1a7}
 .pickRow button:hover{border-color:var(--ink)}
+.hero:has(+#liveScores:not([hidden])){border-bottom-left-radius:0;border-bottom-right-radius:0}
 #liveScores[hidden]{display:none}
-#liveScores{display:flex;flex-wrap:wrap;gap:8px 18px;width:100%;justify-content:flex-start;padding:10px 13px;background:#222e25;color:var(--gold);font-size:13px;margin-top:12px;border-radius:10px}
-#liveScores:hover{background:#303b2e}
-#liveScores .row,.standings .row{gap:6px;min-width:0}
-#liveScores .icon,.standings .icon{width:16px;height:16px;color:var(--gold)}
-#liveScores strong{white-space:nowrap}
+#liveScores{display:flex;flex-wrap:wrap;gap:8px 0;width:100%;padding-block:12px;border:1px solid #2c463e;border-top:0;border-radius:0 0 20px 20px;background:#172d27}
+#liveScores:hover{background:#203b33}
+#liveScores:active:enabled{transform:none}
+.livePlayer,.liveName,.livePoints{display:flex;align-items:center;justify-content:center;min-width:0}
+.livePlayer{flex:1 0 130px;gap:12px;padding-inline:8px;font-size:16px;font-weight:600;container-type:inline-size}
+.livePlayer+.livePlayer{border-left:1px solid #ffffff26}
+.liveName{gap:7px}
+.liveName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livePoints{gap:5px;color:var(--gold);flex-shrink:0}
+.livePoints strong{font-size:18px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.standings .row{gap:6px;min-width:0}
+.livePoints .icon,.standings .icon,.quickScore .icon{width:16px;height:16px}
+.standings .icon{color:var(--gold)}
+@media(max-width:760px){
+ #liveScores{padding-block:9px;border-radius:0 0 16px 16px}
+ .livePlayer{flex-basis:16%;flex-direction:column;gap:3px;padding-inline:3px;font-size:13px}
+ .liveName{max-width:100%;gap:4px}
+ .liveName .dot{width:8px;height:8px}
+ .livePoints{gap:2px}
+ .livePoints strong{font-size:15px}
+ .livePoints .icon{width:13px;height:13px}
+}
+@container (max-width:85px){
+ .livePoints strong{font-size:14px}
+ .livePoints:has([role=img]+[role=img]) [role=img]{display:none}
+}
+@container (max-width:65px){
+ .livePoints [role=img]{display:none}
+ .livePoints strong{font-size:clamp(11px,27cqi,15px)}
+ .liveName{font-size:12px;gap:2px}
+ .liveName .dot{width:6px;height:6px}
+}
+.quickScore{display:flex;align-items:center;gap:5px;color:var(--gold);font-size:14px;font-weight:650}
+.quickScore button{min-height:34px;border-radius:8px}
+.quickVP{display:flex;flex:1;align-items:center;justify-content:space-between;border-radius:8px;background:#332f21}
+.quickVP [data-vp]{width:29px;font-size:18px;font-weight:500}
+.quickVP [data-points]{flex:1;white-space:nowrap;padding-inline:2px;font-variant-numeric:tabular-nums}
+.quickScore [data-bonus]{border:1px solid #3a4e47;color:#bed0c9;gap:3px;padding-inline:6px;min-width:32px;font-weight:550;font-size:12px}
+.quickScore [data-bonus][aria-pressed=true]{color:var(--gold);background:#3a3422;border-color:#bd914e}
+@media(hover:hover){
+ .quickScore button:enabled:hover{background:#ffffff12}
+ .quickScore [data-bonus]:hover{border-color:var(--gold);color:var(--gold)}
+}
+@media(max-width:760px){
+ .quickScore button{min-height:38px}
+ .quickVP [data-vp]{width:36px}
+}
+@container (max-width:250px){
+ .quickScore{gap:4px;font-size:13px}
+ .quickVP [data-vp]{width:25px}
+ .quickScore [data-bonus]{font-size:11px;padding-inline:4px;gap:2px}
+ .quickScore [data-bonus] .icon{width:14px;height:14px}
+}
+@container (max-width:211px){
+ .quickScore [data-bonus] span{display:none}
+ .quickScore [data-bonus] .icon{width:16px;height:16px}
+}
+@container (max-width:179px){
+ .quickScore{gap:3px}
+ .quickVP [data-points]{font-size:12px;padding:0}
+ .quickScore [data-bonus]{min-width:30px}
+}
 #scoreHint{font-size:12px;margin-top:14px;color:var(--muted)}
 #scoreHint.attention{color:var(--gold)}
 #body .scoreActions{padding-top:13px;margin-top:6px}
@@ -657,7 +720,8 @@ dialog:has(.resultTitle)>.heading{margin-bottom:4px}
  .award b,.winnerChoice b{font-size:13px;gap:5px}
  .award .icon{width:16px}
  .award small,.choices button{font-size:12px}
- #finish{padding:0 9px;gap:5px;font-size:12px}
+ #finish{padding:0 10px;gap:5px;min-height:40px;font-size:13px;margin-block:-9px}
+ #finish .icon{width:17px;height:17px}
 }
 @media(max-width:440px){
  #body #reviewActions{flex-wrap:nowrap;gap:6px}
@@ -668,7 +732,6 @@ dialog:has(.resultTitle)>.heading{margin-bottom:4px}
 @media(max-width:359px){
  #finish .icon{width:14px;height:14px}
  #finish{padding:0 6px}
- #saveState .icon{display:none}
  .counts label{font-size:10px}
  .scoreName small{margin-left:0}
  .scoreRow,.scoreHead{grid-template-columns:minmax(0,1fr) 105px 52px}
@@ -814,11 +877,12 @@ dialog:has(#resourceReport)>.heading{margin-bottom:4px}
  .palette button{width:clamp(26px,7.8vw,32px);height:auto;aspect-ratio:1}
 }
 @media(max-width:440px){
- .person.empty{flex-direction:row;align-items:center;gap:5px;padding-block:6px}
+ .person.empty{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;align-items:center;gap:4px;padding-block:7px}
  .person.empty .heading{display:contents}
  .person.empty .heading .produced{display:none}
- .person.empty [data-remove-player]{order:1}
- .person.empty .subtle{margin:0 0 0 auto;flex-shrink:0;font-size:13px;gap:4px}
+ .person.empty [data-remove-player]{grid-area:1/3}
+ .person.empty .subtle{grid-area:1/2;margin:0;font-size:13px;gap:4px}
+ .person.empty .quickScore{grid-area:2/1/3/-1}
 }
 </style>
 </head>
@@ -903,13 +967,14 @@ dialog:has(#resourceReport)>.heading{margin-bottom:4px}
 </nav>
 <section class="hero" aria-label="Current game">
 <svg id="scene" aria-hidden="true" viewBox="0 0 1060 176" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
-<div id="gameTag"><button class="tag" id="rename" title="Name and save game"><span id="gameName"></span><svg class="icon"><use href="#i-edit"/></svg></button><span id="saveState"></span><button id="finish"></button></div>
+<div id="gameTag"><button class="tag" id="rename" title="Name and save game"><span id="gameName"></span><svg class="icon"><use href="#i-edit"/></svg></button><span id="saveState"></span><button id="finish" aria-haspopup="dialog"></button></div>
 <div class="statLine" aria-live="polite" aria-atomic="true">
 <div class="stat"><b id="total">0</b><span>Total rolls</span></div>
 <div class="stat"><b id="last">–</b><span>Last roll</span></div>
 <div class="stat"><b id="sevens">0</b><span>Sevens</span></div>
 </div>
 </section>
+<button id="liveScores" aria-haspopup="dialog" title="Open scorecard" hidden></button>
 <div class="dashboard">
 <section class="panel" id="padPanel">
 <div class="heading"><h2><svg class="icon"><use href="#i-die"/></svg>Log a roll</h2></div>
@@ -938,7 +1003,6 @@ dialog:has(#resourceReport)>.heading{margin-bottom:4px}
 <div class="actions"><button id="block" class="subtle"></button><button id="addPlayer" class="outline"><svg class="icon"><use href="#i-plus"/></svg>Add player</button></div></div>
 <div id="playerHelp"></div>
 <div id="payout" aria-live="polite"></div>
-<button id="liveScores" aria-haspopup="dialog" hidden></button>
 <button id="resourceTotals" title="View resource production by player" aria-haspopup="dialog" hidden></button>
 <div id="people"></div>
 </section>
@@ -1200,7 +1264,8 @@ function render(){
  $('recentPanel').hidden=!r.length;
  $('recent').innerHTML=r.slice(-24).reverse().map((n,i)=>'<button aria-label="'+(game().score?.finished?'View':'Edit')+' roll '+(r.length-i)+', sum '+n+'" data-index="'+(r.length-1-i)+'" class="chip '+tone(n)+'">'+n+'</button>').join('');
  $('recent').scrollLeft=0;
- chart();drawPlayers();finalPanel(game());
+ const g=game(),result=tally(scoreRows(g),g.score);
+ chart();drawPlayers(result);finalPanel(g,result);
 }
 for(const id of ['percent','count'])$(id).onclick=()=>{unit=id;chart(+$('chartReadout').dataset.n)};
 const modal=$('modal');
@@ -1369,10 +1434,11 @@ function tally(rows,picks={}){
   const holder=pick==null?(leaders.length===1?leaders[0]:undefined):rows.find(r=>r.id===pick);
   return {...b,best,leaders,holder};
  });
- const standings=rows.map(r=>({...r,points:r.settlements+2*r.cities+r.vp+2*awards.filter(a=>a.holder===r).length})).sort((a,b)=>b.points-a.points);
+ const byPlayer=rows.map(r=>({...r,points:r.settlements+2*r.cities+r.vp+2*awards.filter(a=>a.holder===r).length}));
+ const standings=[...byPlayer].sort((a,b)=>b.points-a.points);
  const eligible=standings.filter(r=>r.points>=10);
  const winner=picks.winner==null?(eligible.length===1?eligible[0]:undefined):standings.find(r=>r.id===picks.winner);
- return {standings,awards,winner,eligible};
+ return {byPlayer,standings,awards,winner,eligible};
 }
 function playerLabel(p){
  const color=colors.includes(p.color)?p.color:colorOf(p);
@@ -1530,19 +1596,19 @@ function scoreDialog(g,fromReview=false){
 function resultLabel(result){
  return result.winner?esc(result.winner.p.name)+' won · '+result.winner.points+' VP':'Final scores';
 }
-function finalPanel(g){
+function finalPanel(g,result){
  const done=!!g.score?.finished;
  document.querySelector('main').classList.toggle('finished',done);
  $('finish').innerHTML=icon('trophy')+(done?'Summary':'Scorecard');
  $('finish').setAttribute('aria-label',done?'Game summary':'Scorecard');
  $('finalPanel').replaceChildren();
  const live=$('liveScores');
- live.hidden=done||!g.score;
+ live.hidden=done||!g.players.length;
  live.replaceChildren();
- if(!g.score)return;
- const result=tally(scoreRows(g),g.score);
+ if(!g.players.length)return;
  if(!done){
-  live.innerHTML='<span class="row">'+icon('trophy')+'Scores</span>'+result.standings.map(r=>'<span class="row">'+playerLabel(r.p)+'<strong>'+r.points+' VP</strong>'+awardIcons(result,r.id)+'</span>').join('');
+  live.innerHTML=result.byPlayer.map(r=>'<span class="livePlayer"><span class="liveName"><i class="dot" style="--pc:'+colorOf(r.p)+'"></i><span>'+esc(r.p.name)+'</span></span>'+
+   '<span class="livePoints"><strong>'+r.points+' VP</strong>'+awardIcons(result,r.id)+'</span></span>').join('');
   return;
  }
  $('finalPanel').innerHTML='<div class="heading"><h2>'+icon('trophy')+resultLabel(result)+'</h2></div>'+
@@ -1890,7 +1956,50 @@ function togglePeople(hide){
  $('collapse').setAttribute('aria-expanded',String(!hide));
 }
 $('collapse').onclick=()=>togglePeople(!$('people').hidden);
-function drawPlayers(){
+function quickScore(result,r,finished){
+ const total=r.points+' VP';
+ if(finished)return '<div class="quickScore"><b>'+total+'</b>'+awardIcons(result,r.id)+'</div>';
+ const name=esc(r.p.name);
+ const step=(n,label)=>'<button data-vp="'+n+'" aria-label="'+label+' for '+name+'" title="'+label+'"'+
+  (r.vp+n<0||r.vp+n>99?' disabled':'')+'>'+(n>0?'+':'−')+'</button>';
+ const awards=result.awards.map(a=>{
+  const held=a.holder?.id===r.id;
+  const label=held?'Remove '+a.title+' from '+name+' (−2 VP)':'Give '+name+' '+a.title+' (+2 VP)';
+  return '<button data-bonus="'+a.key+'" aria-pressed="'+held+'" title="'+label+'" aria-label="'+label+'">'+icon(a.icon)+
+   '<span>'+(a.key==='road'?'Road':'Army')+'</span></button>';
+ }).join('');
+ return '<div class="quickScore"><div class="quickVP">'+step(-1,'Remove 1 extra VP')+
+  '<button data-points aria-haspopup="dialog" aria-label="'+name+', '+total+', open scorecard" title="Open scorecard · '+r.vp+' extra VP">'+total+'</button>'+
+  step(1,'Add 1 extra VP')+'</div>'+awards+'</div>';
+}
+function changeScore(p,button){
+ const g=game();
+ if(g.score?.finished)return;
+ const score=g.score??={rows:[],road:null,army:null,winner:null,finished:false};
+ let row=score.rows.find(r=>r.id===p.id);
+ if(!row){
+  row={id:p.id,road:0,knights:0,vp:0};
+  score.rows.push(row);
+ }
+ const {vp,bonus}=button.dataset;
+ const keyboard=button.matches(':focus-visible');
+ if(vp){
+  row.vp=Math.max(0,Math.min(99,row.vp+Number(vp)));
+  notify(p.name+' · '+row.vp+' extra VP');
+ }else{
+  const award=bonuses.find(a=>a.key===bonus);
+  const held=button.getAttribute('aria-pressed')==='true';
+  score[bonus]=held?0:p.id;
+  notify(award.title+(held?' unclaimed':' · '+p.name+' +2 VP'));
+ }
+ save();
+ if(keyboard){
+  const card=$('people').querySelector('[data-person="'+p.id+'"]');
+  const same=card.querySelector(vp?'[data-vp="'+vp+'"]':'[data-bonus="'+bonus+'"]');
+  (same.disabled?card.querySelector('[data-points]'):same).focus({preventScroll:true});
+ }
+}
+function drawPlayers(result){
  $('collapse').disabled=!players().length;
  if(!players().length)togglePeople(false);
  const g=game(),last=g.rolls.at(-1);
@@ -1911,7 +2020,8 @@ function drawPlayers(){
  $('payout').innerHTML=!last?'':last===7?(g.score?.finished?'<small>Roll 7 · No production</small>':moved):!players().length?'':
  '<small>Roll '+last+'</small>'+(latest.map(x=>'<strong><span class="dot" style="--pc:'+x.color+'"></span>'+esc(x.name)+' '+x.label+'</strong>').join('')||'<small>No recorded production</small>');
  if($('move'))$('move').onclick=robberDialog;
- $('people').innerHTML=players().map(p=>{
+ $('people').innerHTML=result.byPlayer.map(r=>{
+  const p=r.p;
   const hit=latest.find(x=>x.id===p.id);
   const pc=colorOf(p);
   const structures=p.builds.map((b,i)=>{
@@ -1924,7 +2034,7 @@ function drawPlayers(){
   const remove=g.score?.finished?'':'<button data-remove-player aria-label="Remove '+esc(p.name)+'" title="Remove '+esc(p.name)+'">'+icon('close')+'</button>';
   const total=produced.get(p.id).total;
   const empty=!g.score?.finished&&!p.builds.length&&!total;
-  return '<div class="person '+(hit?'hit':empty?'empty':'')+'" data-person="'+p.id+'" style="--pc:'+pc+'"><div class="heading"><button data-edit aria-label="Edit player '+esc(p.name)+'"><span class="dot"></span><strong>'+esc(p.name)+'</strong>'+icon('edit')+'</button><button data-detail class="produced" aria-label="'+esc(p.name)+', '+total+' produced, view production and odds" title="View production and odds">'+icon('chart')+'<span>'+total+'<span class="unit"> produced</span></span></button>'+remove+'</div>'+structures+'<button class="subtle" data-build="-1">'+icon('plus')+'Add building</button></div>';
+  return '<div class="person '+(hit?'hit':empty?'empty':'')+'" data-person="'+p.id+'" style="--pc:'+pc+'"><div class="heading"><button data-edit aria-label="Edit player '+esc(p.name)+'"><span class="dot"></span><strong>'+esc(p.name)+'</strong>'+icon('edit')+'</button><button data-detail class="produced" aria-label="'+esc(p.name)+', '+total+' produced, view production and odds" title="View production and odds">'+icon('chart')+'<span>'+total+'<span class="unit"> produced</span></span></button>'+remove+'</div>'+quickScore(result,r,g.score?.finished)+structures+'<button class="subtle" data-build="-1">'+icon('plus')+'Add building</button></div>';
  }).join('');
  if(g.score?.finished)for(const button of $('people').querySelectorAll('.build,[data-edit]')){
   button.disabled=true;button.removeAttribute('title');
@@ -1935,7 +2045,9 @@ $('people').onclick=e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const p=findPlayer(+b.closest('[data-person]').dataset.person);
- if(b.hasAttribute('data-detail'))productionSummary(p);
+ if(b.hasAttribute('data-points'))scoreDialog(game());
+ else if(b.hasAttribute('data-vp')||b.hasAttribute('data-bonus'))changeScore(p,b);
+ else if(b.hasAttribute('data-detail'))productionSummary(p);
  else if(b.hasAttribute('data-edit'))playerDialog(p);
  else if(b.hasAttribute('data-remove-player'))removePlayer(p);
  else{
